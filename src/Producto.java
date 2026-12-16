@@ -54,7 +54,7 @@ public class Producto {
     }
 
     public boolean vender(int cantidad) {
-        if (cantidad > 0 && cantidad < this.stock) {
+        if (cantidad > 0 && cantidad <= this.stock) {
             this.stock -= cantidad;
             return true;
         }
