@@ -4,7 +4,8 @@ public class App {
     public static void main(String[] args) throws Exception {
 
         Scanner sc = new Scanner(System.in);
-        int opc = 0, stock = 0;
+        int opc = 0, stock = 0, cant = 0, total = 0;
+        boolean encontrado = false;
         String nom = "";
         Producto productos[] = new Producto[10];
         productos[0] = new Producto("P123", "Teclado", 20, 10);
@@ -56,24 +57,86 @@ public class App {
                     System.out.println("Cual es el nombre del producto ");
                     nom = sc.next();
                     System.out.println("Cual es la cantidad");
-                    int cant = sc.nextInt();
+                    cant = sc.nextInt();
+
+                    encontrado = false;
+
                     for (int i = 0; i < productos.length; i++) {
-                        if (productos[i].hayStock() == true) {
-                            productos[i].vender(cant);
-                        } else {
-                            System.out.println("Producto no encontrado");
+                        if (productos[i] != null && productos[i].getNombre().equalsIgnoreCase(nom)) {
+                            encontrado = true;
+                            if (productos[i].vender(cant)) {
+                                System.out.println("Venta realizada. Stock restante: " + productos[i].getStock());
+                            } else {
+                                System.out.println(
+                                        "No se pudo realizar la venta (revisa la cantidad o el stock disponible).");
+                            }
+                            break;
                         }
                     }
 
+                    if (encontrado == false) {
+                        System.out.println("Producto no encontrado");
+                    }
                     break;
                 case 4:
+                    System.out.println("Cual es el nombre del producto ");
+                    nom = sc.next();
+                    System.out.println("Cual es la cantidad");
+                    cant = sc.nextInt();
 
+                    encontrado = false;
+
+                    for (int i = 0; i < productos.length; i++) {
+                        if (productos[i] != null && productos[i].getNombre().equalsIgnoreCase(nom)) {
+                            encontrado = true;
+                            if (productos[i].reponer(cant)) {
+                                System.out.println("Stock actualizado: " + productos[i].getStock());
+                            } else {
+                                System.out.println(
+                                        "No se pudo reponer stock (la cantidad debe ser mayor que cero).");
+                            }
+                            break;
+                        }
+                    }
+
+                    if (encontrado == false) {
+                        System.out.println("Producto no encontrado");
+                    }
                     break;
                 case 5:
+                    System.out.println("Cual es el nombre del producto ");
+                    nom = sc.next();
+                    System.out.println("Cual es el porcentaje de descuento");
+                    double porcentaje = sc.nextDouble();
 
+                    encontrado = false;
+
+                    for (int i = 0; i < productos.length; i++) {
+                        if (productos[i] != null && productos[i].getNombre().equalsIgnoreCase(nom)) {
+                            encontrado = true;
+                            if (productos[i].aplicarDescuento(porcentaje)) {
+                                System.out.println("Descuento aplicado. Nuevo precio: " + productos[i].getPrecio());
+                            } else {
+                                System.out.println("El porcentaje debe estar entre 0 y 100.");
+                            }
+                            break;
+                        }
+                    }
+
+                    if (encontrado == false) {
+                        System.out.println("Producto no encontrado");
+                    }
                     break;
                 case 6:
 
+                    for (int i = 0; i < productos.length; i++) {
+
+                        if (productos[i] != null) {
+                            total += productos[i].getStock();
+                        }
+
+                    }
+                    System.out.println("Total de Stock de los productos=>" + total);
                     break;
 
                 default:
@@ -82,21 +145,6 @@ public class App {
             }
 
         } while (opc != 0);
-        // Producto producto = new Producto("P123", "Teclado", 20, 10);
 
-        // System.out.println(producto);
-
-        // producto.vender(3);
-
-        // System.out.println(producto);
-        // System.out.println(producto.calcularValorStock());
-
-        // producto.vender(50);
-
-        // System.out.println(producto);
-
-        // producto.aplicarDescuento(25);
-
-        // System.out.println(producto);
     }
 }
