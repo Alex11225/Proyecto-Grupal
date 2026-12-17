@@ -38,8 +38,8 @@ public class Producto {
     }
 
     public boolean setPrecio(double precio) {
-        this.precio = precio;
         if (precio >= 0) {
+            this.precio = precio;
             return true;
         }
         return false;
